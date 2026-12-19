@@ -28,3 +28,28 @@ fn main() {
     println!("{:08b}", v[49]);
     */
 }
+
+
+/*
+let mut x = 0u8;
+x.set_bit(1);
+assert_eq!(x, 0b0100_0000);
+pub trait BitIndexable {
+    fn set_bit(&mut self, i: u8);
+    fn clear_bit(&mut self, i: u8);
+}
+
+impl BitIndexable for u8 {
+
+    fn set_bit(&mut self, i: u8) {
+        assert!(i < 8);
+        *self |= 1 << (7-i);
+    }
+
+    fn clear_bit(&mut self, i: u8) {
+        assert!(i < 8);
+        *self &= !(1 << (7-i));
+    }
+
+}
+*/
