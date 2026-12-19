@@ -2,14 +2,14 @@ use vector_bit::vector_bit::VectorBit;
 
 fn main() {
 
-    let mut vbit = VectorBit::from(&"01100".to_string());
+    let vbit = VectorBit::from(&"01100".to_string());
 
     assert!(vbit.len() == 5);
-    assert!(vbit.access(0) == 0);
-    assert!(vbit.access(1) == 1);
-    assert!(vbit.access(2) == 1);
-    assert!(vbit.access(3) == 0);
-    assert!(vbit.access(5) == 0);
+    assert!(vbit[0] == 0);
+    assert!(vbit[1] == 1);
+    assert!(vbit[2] == 1);
+    assert!(vbit[3] == 0);
+    assert!(vbit[4] == 0);
 
     println!("\"{}\"", vbit);
 
@@ -31,28 +31,3 @@ fn main() {
     */
 
 }
-
-
-/*
-let mut x = 0u8;
-x.set_bit(1);
-assert_eq!(x, 0b0100_0000);
-pub trait BitIndexable {
-    fn set_bit(&mut self, i: u8);
-    fn clear_bit(&mut self, i: u8);
-}
-
-impl BitIndexable for u8 {
-
-    fn set_bit(&mut self, i: u8) {
-        assert!(i < 8);
-        *self |= 1 << (7-i);
-    }
-
-    fn clear_bit(&mut self, i: u8) {
-        assert!(i < 8);
-        *self &= !(1 << (7-i));
-    }
-
-}
-*/
