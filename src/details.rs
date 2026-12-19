@@ -1,7 +1,8 @@
 use libc::{c_void, realloc, memcpy};
-use crate::{bitutils, bytes_required, take_few_bits};
+use crate::bitutils;
 use crate::vector_bit::VectorBit;
-
+use crate::bitutils::take_few_bits;
+use crate::bitutils::bytes_required;
 
 #[allow(dead_code)]
 impl VectorBit {
@@ -12,7 +13,7 @@ impl VectorBit {
     #[inline]
     pub(crate) fn effective_byte_size(&self) -> usize {
         let len = self.len();
-        return if len == 0 { 0 } else { bytes_required!(len) };
+        return if len == 0 { 0 } else { bytes_required(len) };
     }
 
     // FUNCTION TO DEAL WITH UNDERLING MEMORY
@@ -23,7 +24,7 @@ impl VectorBit {
 
     #[inline]
     pub(crate) fn byte_capacity(&self) -> usize {
-        return bytes_required!(self.bit_capacity);
+        return bytes_required(self.bit_capacity);
     }
 
     #[inline]
@@ -67,7 +68,7 @@ impl VectorBit {
     #[inline]
     pub(crate) fn back_byte_without_padding(&self) -> u8 {
         let back_byte_with_padding_bits: u8 = unsafe { *self.back_byte() };
-        return if self.has_padding_bits() { take_few_bits!(back_byte_with_padding_bits, 8-self.padding_bits()) } else { back_byte_with_padding_bits }; // x&7 -> bit_length()%8
+        return if self.has_padding_bits() { take_few_bits(back_byte_with_padding_bits, 8-self.padding_bits()) } else { back_byte_with_padding_bits }; // x&7 -> bit_length()%8
     }
 
     pub(crate) fn expand_of(&mut self, nbits: usize) {
@@ -105,13 +106,13 @@ impl VectorBit {
             #[cfg(debug_assertions)]
             {
                 let end: *const u8 = self.v.add(self.capacity());
-                assert!(dst.add(bytes_required!(bit_length)) <= end); // this mean the next memcpy is safe
+                assert!(dst.add(bytes_required(bit_length)) <= end); // this mean the next memcpy is safe
             }
 
             memcpy(
                 dst as *mut c_void,
                 src as *const c_void,
-                bytes_required!(bit_length),
+                bytes_required(bit_length),
             );
 
 
@@ -139,7 +140,7 @@ impl VectorBit {
             return;
         }
 
-        let byte_capacity: usize = bytes_required!(bit_len);
+        let byte_capacity: usize = bytes_required(bit_len);
         let nv: *mut u8 = unsafe { realloc(self.v as *mut c_void, byte_capacity) as *mut u8 };
 
         if nv.is_null() {

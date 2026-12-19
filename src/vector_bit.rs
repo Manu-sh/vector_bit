@@ -1,5 +1,6 @@
 use libc::{c_void, malloc, realloc, free, memcpy, memcmp};
-use crate::{bitutils, bytes_required};
+use crate::bitutils;
+use crate::bitutils::bytes_required;
 
 #[cfg(test)]
 mod test;
@@ -19,7 +20,7 @@ impl VectorBit {
     pub fn new() -> Self {
         let mut this = Self::default();
 
-        this.v = unsafe { malloc(bytes_required!(VECTOR_BIT_DEFAULT_BIT_CAPACITY)) as *mut u8 };
+        this.v = unsafe { malloc(bytes_required(VECTOR_BIT_DEFAULT_BIT_CAPACITY)) as *mut u8 };
         if this.v.is_null() {
             panic!("out of memory");
         }
@@ -48,7 +49,7 @@ impl VectorBit {
 
     pub fn resize(&mut self, bit_len: usize) {
 
-        let byte_capacity = bytes_required!(bit_len);
+        let byte_capacity = bytes_required(bit_len);
         let nv: *mut u8 = unsafe { realloc(self.v as *mut c_void, byte_capacity) as *mut u8 };
 
         if nv.is_null() {
@@ -139,7 +140,7 @@ impl VectorBit {
         /* doubling-halving: growDown */
         if (self.bit_capacity >> 5) > self.bit_idx { // if (UNLIKELY(self->bit_capacity / (4 * 8) > self->bit_idx)) {
 
-            let byte_capacity: usize = bytes_required!(self.bit_capacity / 2); // halving the bit capacity
+            let byte_capacity: usize = bytes_required(self.bit_capacity / 2); // halving the bit capacity
             let nv: *mut u8 = unsafe { realloc(self.v as *mut c_void, byte_capacity) as *mut u8 };
 
             if nv.is_null() {

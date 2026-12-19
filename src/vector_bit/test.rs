@@ -474,8 +474,8 @@ fn vector_bit_advanced_compare_test() {
 
     // ── blocco 3: "001" con padding diverso ──
     {
-        let mut a = VectorBit::from(&"001".to_string());
-        let mut b = VectorBit::from(&"001".to_string());
+        let a = VectorBit::from(&"001".to_string());
+        let b = VectorBit::from(&"001".to_string());
         let a_back = a.back_byte();
         let b_back = b.back_byte();
 

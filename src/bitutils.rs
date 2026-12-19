@@ -1,5 +1,4 @@
-
-// same of (int)ceil(x/8.) -> same of ceil_div(x, 8)
+/*
 #[macro_export]
 macro_rules! ceil_div8 {
     ($num: expr) => {
@@ -7,8 +6,6 @@ macro_rules! ceil_div8 {
     };
 }
 
-// es. 9 bit requires 2 byte -> byte_required(9) -> 2
-// this function return at least 1
 #[macro_export]
 macro_rules! bytes_required {
     ($bits: expr) => {
@@ -16,6 +13,22 @@ macro_rules! bytes_required {
         if $bits == 0 { 1 } else { $crate::ceil_div8!($bits) }
     };
 }
+
+*/
+
+// same of (int)ceil(x/8.) -> same of ceil_div(x, 8)
+#[inline]
+pub fn ceil_div8(num: usize) -> usize {
+    return (num + 7) >> 3;
+}
+
+// es. 9 bit requires 2 byte -> byte_required(9) -> 2
+// this function return at least 1
+#[inline]
+pub fn bytes_required(bits: usize) -> usize {
+    return if bits == 0 { 1 } else { ceil_div8(bits) };
+}
+
 
 
 #[macro_export]
@@ -46,6 +59,7 @@ macro_rules! clear_bit {
 
 // C11 (6.5.7) If the value of the right operand is negative or is greater than or equal to the width in bits of the promoted left operand,
 //  the behavior is undefined.
+/*
 #[macro_export]
 macro_rules! take_few_bits {
     ($byte: expr, $bit_length: expr) => {{
@@ -53,19 +67,13 @@ macro_rules! take_few_bits {
         ($byte) >> 8 - ($bit_length) // TODO: possible fix: bit_length &= (8 - bit_length) //  n &= sizeof(byte)*8-1;
     }};
 }
-
-/*
-pub fn assign_bit(v: &mut [u8], bit_index: usize, value: u8) {
-    let byte_idx = bit_index >> 3; // (i/8)
-    if value != 0 { set_bit!(v[byte_idx], bit_index & 7) } else { clear_bit!(v[byte_idx], bit_index & 7) };  // i&7 -> i%8
-}
 */
-// https://github.com/Manu-sh/huffman/blob/main/include/bitarray/BitArray.hpp#L166
-/*
-pub fn access_bit(v: &[u8], bit_index: usize) -> bool {
-    let byte_idx = bit_index >> 3; // (i/8)
-    return ((v[byte_idx] >> (7 - (bit_index&7))) & 1) != 0; // i&7 -> i%8
-}*/
+
+#[inline]
+pub fn take_few_bits(byte: u8, bit_length: u8) -> u8 {
+    assert!( bit_length <= 8 && bit_length > 0 ); // shifting more than 8 bit is UB also if the type is unsigned
+    return byte >> 8 - bit_length; // TODO: possible fix: bit_length &= (8 - bit_length) //  n &= sizeof(byte)*8-1;
+}
 
 #[inline]
 pub unsafe fn assign_bit(v: *mut u8, bit_index: usize, value: u8) {
@@ -108,20 +116,20 @@ mod tests {
 
     #[test]
     fn bytes_required_test() {
-        assert_eq!(bytes_required!(0), 1);
-        assert_eq!(bytes_required!(8), 1);
-        assert_eq!(bytes_required!(9), 2);
-        assert_eq!(bytes_required!(16), 2);
-        assert_eq!(bytes_required!(17), 3);
+        assert_eq!(super::bytes_required(0), 1);
+        assert_eq!(super::bytes_required(8), 1);
+        assert_eq!(super::bytes_required(9), 2);
+        assert_eq!(super::bytes_required(16), 2);
+        assert_eq!(super::bytes_required(17), 3);
     }
 
     #[test]
     fn take_few_bits_test() {
-        assert_eq!(take_few_bits!(0b1111_0101, 4), 0b1111);
-        assert_eq!(take_few_bits!(0b1011_0101, 4), 0b1011);
+        assert_eq!(super::take_few_bits(0b1111_0101, 4), 0b1111);
+        assert_eq!(super::take_few_bits(0b1011_0101, 4), 0b1011);
 
-        assert_eq!(take_few_bits!(0b1111_0101, 8), 0b1111_0101);
-        assert_eq!(take_few_bits!(0b1111_0101, 6), 0b1111_01);
+        assert_eq!(super::take_few_bits(0b1111_0101, 8), 0b1111_0101);
+        assert_eq!(super::take_few_bits(0b1111_0101, 6), 0b1111_01);
     }
 
 
