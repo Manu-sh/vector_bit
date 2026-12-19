@@ -1,6 +1,5 @@
 use libc::{c_void, realloc, memcpy};
 use crate::{bitutils, bytes_required, take_few_bits};
-
 use crate::vector_bit::VectorBit;
 
 
