@@ -1,3 +1,9 @@
+use libc::{c_void, realloc, memcpy};
+use crate::{bitutils, bytes_required, take_few_bits};
+
+use crate::vector_bit::VectorBit;
+
+
 #[allow(dead_code)]
 impl VectorBit {
 
@@ -5,29 +11,29 @@ impl VectorBit {
     // how many bytes you effectively need to store the amount of bits that vector_bit actually contains
     // 0 if no bits are stored
     #[inline]
-    fn effective_byte_size(&self) -> usize {
+    pub(crate) fn effective_byte_size(&self) -> usize {
         let len = self.len();
         return if len == 0 { 0 } else { bytes_required!(len) };
     }
 
     // FUNCTION TO DEAL WITH UNDERLING MEMORY
     #[inline]
-    fn has_padding_bits(&self) -> bool {
+    pub(crate) fn has_padding_bits(&self) -> bool {
         return self.bit_idx & 7 != 0;
     }
 
     #[inline]
-    fn byte_capacity(&self) -> usize {
+    pub(crate) fn byte_capacity(&self) -> usize {
         return bytes_required!(self.bit_capacity);
     }
 
     #[inline]
-    fn last_bit_idx(&self) -> usize {
+    pub(crate) fn last_bit_idx(&self) -> usize {
         return self.bit_idx - (self.bit_idx != 0) as usize // same of: m_bit_idx == 0 ? m_bit_idx : m_bit_idx-1
     }
 
     #[inline]
-    fn last_element_byte_idx(&self) -> usize {
+    pub(crate) fn last_element_byte_idx(&self) -> usize {
 
         // self->bit_idx point to the next unused bit
         // if we have 8 bit stored his value is 8 but the last element is stored into this[7]
@@ -37,7 +43,7 @@ impl VectorBit {
     }
 
     #[inline]
-    fn vector_bit_back(&self) -> u8 {
+    pub(crate) fn vector_bit_back(&self) -> u8 {
         assert!(self.empty() == false);
         return self.access( self.last_bit_idx() );
     }
@@ -45,7 +51,7 @@ impl VectorBit {
 
     // how many padding bits you have, es. i have 5 bit into self and i have 3 bit of padding (obv you cannot allocate a single bit you have to allocate a byte)
     #[inline]
-    fn padding_bits(&self) -> u8 {
+    pub(crate) fn padding_bits(&self) -> u8 {
         return if self.has_padding_bits() { 8 - (self.bit_idx & 7) as u8 } else { 0 }
     }
 
@@ -53,32 +59,32 @@ impl VectorBit {
     // es. you have 14 bit stored into a v of 256 bit capacity, this function return &v[1]
     // these function are useful when you have to deal with memory to make copy with memcpy etc.
     #[inline]
-    fn back_byte(&self) -> *mut u8 {
+    pub(crate) fn back_byte(&self) -> *mut u8 {
         assert!(self.len() > 0);
         return unsafe { self.v.add(self.last_element_byte_idx()) };
     }
 
     // cut away the padding bits from the last byte & return the last byte
     #[inline]
-    fn back_byte_without_padding(&self) -> u8 {
+    pub(crate) fn back_byte_without_padding(&self) -> u8 {
         let back_byte_with_padding_bits: u8 = unsafe { *self.back_byte() };
         return if self.has_padding_bits() { take_few_bits!(back_byte_with_padding_bits, 8-self.padding_bits()) } else { back_byte_with_padding_bits }; // x&7 -> bit_length()%8
     }
 
-    fn expand_of(&mut self, nbits: usize) {
+    pub(crate) fn expand_of(&mut self, nbits: usize) {
 
         // self->bit_idx <= self->bit_capacity-1
         let new_sz_bits = self.len() + nbits + 1;
         self.growth(new_sz_bits);
     }
 
-    fn cat(&mut self, src: &Self) -> &mut Self {
+    pub(crate) fn cat(&mut self, src: &Self) -> &mut Self {
         self.push_all(src.v, src.len());
         return self;
     }
 
     // src must not be self->src
-    fn push_all(&mut self, src: *const u8, bit_length: usize) -> bool { unsafe {
+    pub(crate) fn push_all(&mut self, src: *const u8, bit_length: usize) -> bool { unsafe {
 
         if bit_length == 0 {
             return true;
@@ -128,7 +134,7 @@ impl VectorBit {
     }}
 
     // enlarge the vector capacity if needed
-    fn growth(&mut self, bit_len: usize) {
+    pub(crate) fn growth(&mut self, bit_len: usize) {
 
         if self.bit_capacity-1 > bit_len {
             return;
@@ -145,7 +151,7 @@ impl VectorBit {
         self.bit_capacity = byte_capacity * 8;
     }
 
-    fn to_s(&self) -> String {
+    pub(crate) fn to_s(&self) -> String {
 
         let blen = self.len();
 

@@ -22,11 +22,14 @@ fn main() {
     /*
     let mut v: [u8; 50] = [0; 50];
 
-    assign_bit(&mut v, 1, true);
-    assign_bit(&mut v, 50 * 8 - 1, true);
+    unsafe {
+        vector_bit::bitutils::assign_bit(v.as_mut_ptr(), 1, 1);
+        vector_bit::bitutils::assign_bit(v.as_mut_ptr(), 50 * 8 - 1, 1);
+    }
     println!("{:08b}", v[0]);
     println!("{:08b}", v[49]);
     */
+
 }
 
 

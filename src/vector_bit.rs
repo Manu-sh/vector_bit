@@ -1,17 +1,17 @@
 use libc::{c_void, malloc, realloc, free, memcpy, memcmp};
-use crate::{bitutils, bytes_required, take_few_bits};
+use crate::{bitutils, bytes_required};
 
+#[cfg(test)]
+mod test;
 mod traits;
-include!("details.rs");
-include!("vector_bit_tests.rs");
 
 const VECTOR_BIT_DEFAULT_BIT_CAPACITY: usize = 8;
 
 #[derive(Default)]
 pub struct VectorBit {
-    bit_capacity: usize,
-    bit_idx:      usize,
-    v: *mut       u8 // std::ptr::null_mut()
+    pub(crate) bit_capacity: usize,
+    pub(crate) bit_idx:      usize,
+    pub(crate) v: *mut       u8 // std::ptr::null_mut()
 }
 
 impl VectorBit {
