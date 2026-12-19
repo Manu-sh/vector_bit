@@ -30,7 +30,6 @@ pub fn bytes_required(bits: usize) -> usize {
 }
 
 
-
 #[macro_export]
 macro_rules! set_bit {
     ($byte: expr, $i: expr) => {{
