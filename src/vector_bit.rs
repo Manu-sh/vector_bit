@@ -66,14 +66,34 @@ impl VectorBit {
         return unsafe { std::slice::from_raw_parts_mut(self.v, self.len()) };
     }
 
+    #[inline]
+    pub fn assign_fast(&mut self, bit_index: usize, value: u8) {
+        assert!(bit_index < self.capacity());
+        unsafe { bitutils::assign_bit(self.v, bit_index, value) }
+    }
+
+    #[inline]
+    pub fn access_fast(&self, bit_index: usize) -> u8 {
+        assert!(bit_index < self.capacity());
+        unsafe { return bitutils::access_bit(self.v, bit_index) as u8 }
+    }
+
+
     pub fn assign(&mut self, bit_index: usize, value: u8) {
-        //assert!(bit_index < self.capacity());
-        assert!(bit_index < self.len());
+
+        if bit_index >= self.len() {
+            panic!("index out of bound");
+        }
+
         unsafe { bitutils::assign_bit(self.v, bit_index, value) }
     }
 
     pub fn access(&self, bit_index: usize) -> u8 {
-        assert!(bit_index < self.len());
+
+        if bit_index >= self.len() {
+            panic!("index out of bound");
+        }
+
         unsafe { return bitutils::access_bit(self.v, bit_index) as u8 }
     }
 
@@ -99,20 +119,22 @@ impl VectorBit {
             self.growth(self.bit_capacity * 2); // doubling the bit capacity
         }
 
-        //self.assign(self.bit_idx, value);
-        unsafe { bitutils::assign_bit(self.v, self.bit_idx, value) }
+        self.assign_fast(self.bit_idx, value);
         self.bit_idx += 1;
     }
 
     /* it doesn't check if vector is empty so you MUST check it calling vector_bit_isempty() */
     pub fn pop(&mut self) -> u8 {
 
-        assert!(self.empty() == false);
+        //assert!(self.empty() == false);
+
+        if self.empty() {
+            panic!("pop on empty vector_bit is not allowed");
+        }
 
         self.bit_idx -= 1;
+        let ret: u8 = self.access_fast(self.bit_idx);
 
-        //let ret: u8 = self.access(self.bit_idx);
-        let ret: u8 = unsafe { bitutils::access_bit(self.v, self.bit_idx) as u8 };
 
         /* doubling-halving: growDown */
         if (self.bit_capacity >> 5) > self.bit_idx { // if (UNLIKELY(self->bit_capacity / (4 * 8) > self->bit_idx)) {
