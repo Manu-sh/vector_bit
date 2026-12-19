@@ -1,0 +1,13 @@
+use std::ops::Index;
+use crate::vector_bit::VectorBit;
+
+impl Index<usize> for VectorBit {
+
+    type Output = u8;
+
+    fn index(&self, bit_index: usize) -> &Self::Output {
+        const ZERO: u8 = 0;
+        const ONE:  u8 = 1;
+        return if self.access(bit_index) != 0 { &ONE } else { &ZERO }
+    }
+}
