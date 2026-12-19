@@ -29,19 +29,6 @@ impl VectorBit {
         return this
     }
 
-    pub fn from(s: &String) -> Self {
-
-        let mut this = Self::new();
-        this.resize(s.len()); // this is the len in bytes.. so may be bigger if s contains utf8 that are evaluated as truly value
-
-        for ch in s.chars() {
-            this.push((ch as u32 - '0' as u32) as u8);
-        }
-
-        return this
-    }
-
-
     #[inline] pub fn len(&self)      -> usize { return self.bit_idx      }
     #[inline] pub fn capacity(&self) -> usize { return self.bit_capacity } // capacity in bit
     #[inline] pub fn empty(&self)    -> bool  { return self.bit_idx == 0 }
