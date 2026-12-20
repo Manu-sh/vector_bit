@@ -55,4 +55,9 @@ impl VectorBit {
     pub fn iter(&self) -> VectorBitIterator<'_> {
         return VectorBitIterator { owner: self, idx: 0 };
     }
+
+    #[inline(always)]
+    pub fn iter_mut(&mut self) -> VectorBitIterator<'_> {
+        return VectorBitIterator { owner: self, idx: 0 };
+    }
 }
