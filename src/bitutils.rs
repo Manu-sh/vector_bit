@@ -1,41 +1,11 @@
 #[cfg(test)]
 mod test;
 
-/*
-#[macro_export]
-macro_rules! ceil_div8 {
-    ($num: expr) => {
-        (($num) + 7) >> 3
-    };
-}
-
-#[macro_export]
-macro_rules! bytes_required {
-    ($bits: expr) => {
-        //((($bits) == 0) as u8) + $crate::ceil_div8!($bits) // same of: return bits == 0 ? 1 : ceil_div(bits, 8);
-        if $bits == 0 { 1 } else { $crate::ceil_div8!($bits) }
-    };
-}
-
-#[macro_export]
-macro_rules! take_few_bits {
-    ($byte: expr, $bit_length: expr) => {{
-        assert!( ($bit_length) <= 8 && ($bit_length) > 0 ); // shifting more than 8 bit is UB also if the tipe is unsigned
-        ($byte) >> 8 - ($bit_length) // TODO: possible fix: bit_length &= (8 - bit_length) //  n &= sizeof(byte)*8-1;
-    }};
-}
-*/
-
-// same of (int)ceil(x/8.) -> same of ceil_div(x, 8)
-#[inline]
-pub fn ceil_div8(num: usize) -> usize {
-    return (num + 7) >> 3;
-}
-
 // es. 9 bit requires 2 byte -> byte_required(9) -> 2
 // this function return at least 1
 #[inline]
 pub fn bytes_required(bits: usize) -> usize {
+    //((($bits) == 0) as u8) + $crate::ceil_div8!($bits) // same of: return bits == 0 ? 1 : ceil_div(bits, 8);
     return if bits == 0 { 1 } else { ceil_div8(bits) };
 }
 
@@ -53,12 +23,9 @@ macro_rules! set_bit {
 macro_rules! clear_bit {
     ($byte: expr, $i: expr) => {{
         assert!(($i) < 8);
-        //($byte) &= ~(1 << (7-($i)));
-        ($byte) &= !(1 << (7-($i)));
+        ($byte) &= !(1 << (7-($i))); //($byte) &= ~(1 << (7-($i)));
     }};
 }
-
-
 
 // helper to cut away the padding bits: data >> (8 - to_extract));
 // this is like the ''.substr(0, bit_length) method but for binary,
@@ -95,8 +62,15 @@ pub unsafe fn access_bit(v: *const u8, bit_index: usize) -> bool {
 }
 
 
+// same of (int)ceil(x/8.) -> same of ceil_div(x, 8)
+#[inline]
+fn ceil_div8(num: usize) -> usize {
+    return (num + 7) >> 3;
+}
+
+
 #[allow(dead_code)]
-pub fn as_bytes<T>(v: &mut [T]) -> &mut [u8] {
+fn as_bytes<T>(v: &mut [T]) -> &mut [u8] {
     return unsafe {
         std::slice::from_raw_parts_mut(
             v.as_mut_ptr().cast::<u8>(),
