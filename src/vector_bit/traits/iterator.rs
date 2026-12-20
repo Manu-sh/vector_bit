@@ -2,7 +2,7 @@ use crate::vector_bit::VectorBit;
 
 pub struct VectorBitIterator<'a> {
     owner: &'a VectorBit,
-    pos: usize,
+    idx: usize,
 }
 
 impl<'a> Iterator for VectorBitIterator<'a> {
@@ -11,16 +11,40 @@ impl<'a> Iterator for VectorBitIterator<'a> {
 
     #[inline(always)]
     fn next(&mut self) -> Option<u8> {
-        if self.pos >= self.owner.len() { return None; }
-        let v = unsafe { self.owner.access_unsafe(self.pos) };
-        self.pos += 1;
-        Some(v)
+        if self.idx >= self.owner.len() { return None; }
+        let v = unsafe { self.owner.access_unsafe(self.idx) };
+        self.idx += 1;
+        return Some(v);
     }
 
     #[inline(always)]
     fn size_hint(&self) -> (usize, Option<usize>) {
-        let rem = self.owner.len() - self.pos;
-        (rem, Some(rem))
+        let rem = self.owner.len() - self.idx;
+        return (rem, Some(rem));
+    }
+}
+
+
+impl<'a> IntoIterator for &'a mut VectorBit {
+
+    type Item = u8;
+    type IntoIter = VectorBitIterator<'a>;
+
+    #[inline(always)]
+    fn into_iter(self) -> Self::IntoIter {
+        return VectorBitIterator { owner: self, idx: 0 };
+    }
+
+}
+
+impl<'a> IntoIterator for &'a VectorBit {
+
+    type Item = u8;
+    type IntoIter = VectorBitIterator<'a>;
+
+    #[inline(always)]
+    fn into_iter(self) -> Self::IntoIter {
+        return VectorBitIterator { owner: self, idx: 0 };
     }
 }
 
@@ -29,6 +53,6 @@ impl VectorBit {
 
     #[inline(always)]
     pub fn iter(&self) -> VectorBitIterator<'_> {
-        return VectorBitIterator { owner: self, pos: 0 }
+        return VectorBitIterator { owner: self, idx: 0 };
     }
 }

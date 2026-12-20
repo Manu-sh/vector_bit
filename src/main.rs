@@ -2,7 +2,7 @@ use vector_bit::vector_bit::VectorBit;
 
 fn main() {
 
-    let moved = VectorBit::from(&"01100".to_string());
+    let moved = VectorBit::from("01100");
     let vbit = moved;
 
     assert!(vbit.len() == 5);
@@ -16,7 +16,7 @@ fn main() {
 
     assert!(vbit == VectorBit::from(&"01100".to_string()));
 
-    for bit in vbit.iter() {
+    for bit in &vbit {
         println!("bit={}", bit);
     }
 
