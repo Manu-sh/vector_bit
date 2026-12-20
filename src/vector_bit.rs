@@ -30,6 +30,12 @@ impl VectorBit {
         return this
     }
 
+    pub fn with_capacity(capacity: usize) -> Self {
+        let mut this = Self::new();
+        this.expand_of(capacity);
+        return this;
+    }
+
     #[inline] pub fn len(&self)      -> usize { return self.bit_idx      }
     #[inline] pub fn capacity(&self) -> usize { return self.bit_capacity } // capacity in bit
     #[inline] pub fn empty(&self)    -> bool  { return self.bit_idx == 0 }
