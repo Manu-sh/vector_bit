@@ -3,7 +3,7 @@ mod test;
 
 // es. 9 bit requires 2 byte -> byte_required(9) -> 2
 // this function return at least 1
-#[inline]
+#[inline(always)]
 pub fn bytes_required(bits: usize) -> usize {
     //((($bits) == 0) as u8) + $crate::ceil_div8!($bits) // same of: return bits == 0 ? 1 : ceil_div(bits, 8);
     return if bits == 0 { 1 } else { ceil_div8(bits) };
@@ -36,13 +36,13 @@ macro_rules! clear_bit {
 // C11 (6.5.7) If the value of the right operand is negative or is greater than or equal to the width in bits of the promoted left operand,
 //  the behavior is undefined.
 
-#[inline]
+#[inline(always)]
 pub fn take_few_bits(byte: u8, bit_length: u8) -> u8 {
     assert!( bit_length <= 8 && bit_length > 0 ); // shifting more than 8 bit is UB also if the type is unsigned
     return byte >> 8 - bit_length; // TODO: possible fix: bit_length &= (8 - bit_length) //  n &= sizeof(byte)*8-1;
 }
 
-#[inline]
+#[inline(always)]
 pub unsafe fn assign_bit(v: *mut u8, bit_index: usize, value: u8) {
 
     let byte_idx = bit_index >> 3;
@@ -54,7 +54,7 @@ pub unsafe fn assign_bit(v: *mut u8, bit_index: usize, value: u8) {
     }
 }
 
-#[inline]
+#[inline(always)]
 pub unsafe fn access_bit(v: *const u8, bit_index: usize) -> bool {
     let byte_idx = bit_index >> 3;
     let byte = unsafe { *v.add(byte_idx) };
@@ -63,7 +63,7 @@ pub unsafe fn access_bit(v: *const u8, bit_index: usize) -> bool {
 
 
 // same of (int)ceil(x/8.) -> same of ceil_div(x, 8)
-#[inline]
+#[inline(always)]
 fn ceil_div8(num: usize) -> usize {
     return (num + 7) >> 3;
 }

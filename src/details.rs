@@ -11,29 +11,29 @@ impl VectorBit {
     // vector_bit_effective_byte_size
     // how many bytes you effectively need to store the amount of bits that vector_bit actually contains
     // 0 if no bits are stored
-    #[inline]
+    #[inline(always)]
     pub(crate) fn effective_byte_size(&self) -> usize {
         let len = self.len();
         return if len == 0 { 0 } else { bytes_required(len) };
     }
 
     // FUNCTION TO DEAL WITH UNDERLING MEMORY
-    #[inline]
+    #[inline(always)]
     pub(crate) fn has_padding_bits(&self) -> bool {
         return self.bit_idx & 7 != 0;
     }
 
-    #[inline]
+    #[inline(always)]
     pub(crate) fn byte_capacity(&self) -> usize {
         return bytes_required(self.bit_capacity);
     }
 
-    #[inline]
+    #[inline(always)]
     pub(crate) fn last_bit_idx(&self) -> usize {
         return self.bit_idx - (self.bit_idx != 0) as usize // same of: m_bit_idx == 0 ? m_bit_idx : m_bit_idx-1
     }
 
-    #[inline]
+    #[inline(always)]
     pub(crate) fn last_element_byte_idx(&self) -> usize {
 
         // self->bit_idx point to the next unused bit
@@ -43,7 +43,7 @@ impl VectorBit {
         return tmp - (tmp != 0) as usize; // same of: effective_byte_size() == 0 ? 0 : effective_byte_size() - 1;
     }
 
-    #[inline]
+    #[inline(always)]
     pub(crate) fn vector_bit_back(&self) -> u8 {
         assert!(self.empty() == false);
         return self.access( self.last_bit_idx() );
@@ -51,7 +51,7 @@ impl VectorBit {
 
 
     // how many padding bits you have, es. i have 5 bit into self and i have 3 bit of padding (obv you cannot allocate a single bit you have to allocate a byte)
-    #[inline]
+    #[inline(always)]
     pub(crate) fn padding_bits(&self) -> u8 {
         return if self.has_padding_bits() { 8 - (self.bit_idx & 7) as u8 } else { 0 }
     }
@@ -59,7 +59,7 @@ impl VectorBit {
     // never null, return the back byte including padding bits or a block with meaningless bits
     // es. you have 14 bit stored into a v of 256 bit capacity, this function return &v[1]
     // these function are useful when you have to deal with memory to make copy with memcpy etc.
-    #[inline]
+    #[inline(always)]
     pub(crate) fn back_byte(&self) -> *mut u8 {
         // with len() == 0 may lead unitialized data but the capacity is always at least 8 bit if the object is in a valid state so is not a buffer-overread
         assert!(self.len() > 0);
@@ -67,7 +67,7 @@ impl VectorBit {
     }
 
     // cut away the padding bits from the last byte & return the last byte
-    #[inline]
+    #[inline(always)]
     pub(crate) fn back_byte_without_padding(&self) -> u8 {
         let back_byte_with_padding_bits: u8 = unsafe { *self.back_byte() };
         return if self.has_padding_bits() { take_few_bits(back_byte_with_padding_bits, 8-self.padding_bits()) } else { back_byte_with_padding_bits }; // x&7 -> bit_length()%8

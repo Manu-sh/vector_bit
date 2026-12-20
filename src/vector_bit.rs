@@ -36,10 +36,10 @@ impl VectorBit {
         return this;
     }
 
-    #[inline] pub fn len(&self)      -> usize { return self.bit_idx      }
-    #[inline] pub fn capacity(&self) -> usize { return self.bit_capacity } // capacity in bit
-    #[inline] pub fn empty(&self)    -> bool  { return self.bit_idx == 0 }
-    #[inline] pub fn clear(&mut self)         { self.bit_idx = 0         }
+    #[inline(always)] pub fn len(&self)      -> usize { return self.bit_idx      }
+    #[inline(always)] pub fn capacity(&self) -> usize { return self.bit_capacity } // capacity in bit
+    #[inline(always)] pub fn empty(&self)    -> bool  { return self.bit_idx == 0 }
+    #[inline(always)] pub fn clear(&mut self)         { self.bit_idx = 0         }
 
     pub fn resize(&mut self, bit_len: usize) {
 
@@ -56,18 +56,18 @@ impl VectorBit {
     }
 
 
-    #[inline]
+    #[inline(always)]
     pub fn data(&self) -> &mut [u8] {
         return unsafe { std::slice::from_raw_parts_mut(self.v, self.len()) };
     }
 
-    #[inline]
+    #[inline(always)]
     pub unsafe fn assign_unsafe(&mut self, bit_index: usize, value: u8) {
         assert!(bit_index < self.capacity());
         unsafe { bitutils::assign_bit(self.v, bit_index, value) }
     }
 
-    #[inline]
+    #[inline(always)]
     pub unsafe fn access_unsafe(&self, bit_index: usize) -> u8 {
         assert!(bit_index < self.capacity());
         unsafe { return bitutils::access_bit(self.v, bit_index) as u8 }
@@ -93,13 +93,13 @@ impl VectorBit {
     }
 
 
-    #[inline]
+    #[inline(always)]
     pub fn fast_pop(&mut self) {
         self.bit_idx -= (self.bit_idx > 0) as usize; // same of: bit_idx -= bit_idx > 0 ? 1 : 0
     }
 
     // the back bit, if self is empty the result is undefined
-    #[inline]
+    #[inline(always)]
     pub fn back(&self) -> u8 {
         return self.access(self.last_bit_idx());
     }
