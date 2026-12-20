@@ -63,13 +63,13 @@ impl VectorBit {
 
     #[inline(always)]
     pub unsafe fn assign_unsafe(&mut self, bit_index: usize, value: u8) {
-        assert!(bit_index < self.capacity());
+        debug_assert!(bit_index < self.capacity());
         unsafe { bitutils::assign_bit(self.v, bit_index, value) }
     }
 
     #[inline(always)]
     pub unsafe fn access_unsafe(&self, bit_index: usize) -> u8 {
-        assert!(bit_index < self.capacity());
+        debug_assert!(bit_index < self.capacity());
         unsafe { return bitutils::access_bit(self.v, bit_index) as u8 }
     }
 
@@ -107,10 +107,10 @@ impl VectorBit {
     #[inline]
     pub fn push(&mut self, value: u8) {
 
-        assert!(self.bit_idx <= self.bit_capacity - 1);
+        debug_assert!(self.bit_idx <= self.bit_capacity - 1);
 
         if self.bit_idx == self.bit_capacity-1 { // if (UNLIKELY(self->bit_idx >= self->bit_capacity-1)) {
-            assert!(self.bit_capacity != <usize>::MAX);
+            debug_assert!(self.bit_capacity != <usize>::MAX);
             self.growth(self.bit_capacity * 2); // doubling the bit capacity
         }
 
@@ -131,7 +131,7 @@ impl VectorBit {
     /* it doesn't check if vector is empty so you MUST check it calling self.empty() */
     pub unsafe fn pop_unsafe(&mut self) -> u8 {
 
-        assert!(self.empty() == false);
+        debug_assert!(self.empty() == false);
 
         self.bit_idx -= 1;
         let ret: u8 = unsafe { self.access_unsafe(self.bit_idx) };

@@ -13,7 +13,7 @@ pub fn bytes_required(bits: usize) -> usize {
 #[macro_export]
 macro_rules! set_bit {
     ($byte: expr, $i: expr) => {{
-        assert!(($i) < 8);
+        debug_assert!(($i) < 8);
         ($byte) |= (1 << (7-($i)));
     }};
 }
@@ -22,7 +22,7 @@ macro_rules! set_bit {
 #[macro_export]
 macro_rules! clear_bit {
     ($byte: expr, $i: expr) => {{
-        assert!(($i) < 8);
+        debug_assert!(($i) < 8);
         ($byte) &= !(1 << (7-($i))); //($byte) &= ~(1 << (7-($i)));
     }};
 }
@@ -38,7 +38,7 @@ macro_rules! clear_bit {
 
 #[inline(always)]
 pub fn take_few_bits(byte: u8, bit_length: u8) -> u8 {
-    assert!( bit_length <= 8 && bit_length > 0 ); // shifting more than 8 bit is UB also if the type is unsigned
+    debug_assert!( bit_length <= 8 && bit_length > 0 ); // shifting more than 8 bit is UB also if the type is unsigned
     return byte >> 8 - bit_length; // TODO: possible fix: bit_length &= (8 - bit_length) //  n &= sizeof(byte)*8-1;
 }
 

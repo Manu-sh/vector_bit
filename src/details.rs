@@ -45,7 +45,7 @@ impl VectorBit {
 
     #[inline(always)]
     pub(crate) fn vector_bit_back(&self) -> u8 {
-        assert!(self.empty() == false);
+        debug_assert!(self.empty() == false);
         return self.access( self.last_bit_idx() );
     }
 
@@ -62,7 +62,7 @@ impl VectorBit {
     #[inline(always)]
     pub(crate) fn back_byte(&self) -> *mut u8 {
         // with len() == 0 may lead unitialized data but the capacity is always at least 8 bit if the object is in a valid state so is not a buffer-overread
-        assert!(self.len() > 0);
+        debug_assert!(self.len() > 0);
         return unsafe { self.v.add(self.last_element_byte_idx()) };
     }
 
@@ -103,7 +103,7 @@ impl VectorBit {
             let old_sz_bytes = self.effective_byte_size();
             self.expand_of(bit_length);
 
-            //assert!(src != self.v);  // non dovrebbe mai succedere, eventualmente se &o == this usare memmove()
+            //debug_assert!(src != self.v);  // non dovrebbe mai succedere, eventualmente se &o == this usare memmove()
             if src == self.v {
                 panic!("attempt to cpy overlapping memory with memcpy");
             }
@@ -113,7 +113,7 @@ impl VectorBit {
             #[cfg(debug_assertions)]
             {
                 let end: *const u8 = self.v.add(self.capacity());
-                assert!(dst.add(bytes_required(bit_length)) <= end); // this mean the next memcpy is safe
+                debug_assert!(dst.add(bytes_required(bit_length)) <= end); // this mean the next memcpy is safe
             }
 
             memcpy(
@@ -125,7 +125,7 @@ impl VectorBit {
 
             self.bit_idx += bit_length; // due the +1 bit i can do this
 
-            assert!(self.bit_idx <= self.bit_capacity-1);
+            debug_assert!(self.bit_idx <= self.bit_capacity-1);
             return true;
         }
 
