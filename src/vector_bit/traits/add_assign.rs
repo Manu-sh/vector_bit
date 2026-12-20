@@ -18,16 +18,19 @@ impl AddAssign<u8> for VectorBit {
     }
 }
 
-/*
+
 impl AddAssign<&VectorBit> for VectorBit {
+
+    #[inline(always)]
     fn add_assign(&mut self, rhs: &Self) {
         self.cat(rhs);
     }
 }
 
 impl AddAssign<&mut VectorBit> for VectorBit {
+
+    #[inline(always)]
     fn add_assign(&mut self, rhs: &mut Self) {
         self.cat(rhs);
     }
 }
-*/
