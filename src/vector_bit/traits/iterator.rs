@@ -11,7 +11,7 @@ impl<'a> Iterator for VectorBitIterator<'a> {
 
     fn next(&mut self) -> Option<u8> {
         if self.pos >= self.owner.len() { return None; }
-        let v = self.owner.access(self.pos);
+        let v = unsafe { self.owner.access_unsafe(self.pos) };
         self.pos += 1;
         Some(v)
     }
