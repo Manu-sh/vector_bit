@@ -2,7 +2,8 @@ use vector_bit::vector_bit::VectorBit;
 
 fn main() {
 
-    let vbit = VectorBit::from(&"01100".to_string());
+    let moved = VectorBit::from(&"01100".to_string());
+    let vbit = moved;
 
     assert!(vbit.len() == 5);
     assert!(vbit[0] == 0);

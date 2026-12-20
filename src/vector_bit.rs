@@ -1,6 +1,6 @@
-use libc::{c_void, malloc, realloc, free, memcpy, memcmp};
 use crate::bitutils;
 use crate::bitutils::bytes_required;
+use libc::{c_void, malloc, realloc, free, memcpy, memcmp};
 
 #[cfg(test)]
 mod test;
@@ -26,6 +26,7 @@ impl VectorBit {
         }
 
         this.bit_capacity = VECTOR_BIT_DEFAULT_BIT_CAPACITY.into();
+        //println!("new().v -> {:?}", this.v);
         return this
     }
 
@@ -55,13 +56,13 @@ impl VectorBit {
     }
 
     #[inline]
-    pub fn assign_fast(&mut self, bit_index: usize, value: u8) {
+    pub unsafe fn assign_unsafe(&mut self, bit_index: usize, value: u8) {
         assert!(bit_index < self.capacity());
         unsafe { bitutils::assign_bit(self.v, bit_index, value) }
     }
 
     #[inline]
-    pub fn access_fast(&self, bit_index: usize) -> u8 {
+    pub unsafe fn access_unsafe(&self, bit_index: usize) -> u8 {
         assert!(bit_index < self.capacity());
         unsafe { return bitutils::access_bit(self.v, bit_index) as u8 }
     }
@@ -107,21 +108,27 @@ impl VectorBit {
             self.growth(self.bit_capacity * 2); // doubling the bit capacity
         }
 
-        self.assign_fast(self.bit_idx, value);
+        unsafe { self.assign_unsafe(self.bit_idx, value); }
         self.bit_idx += 1;
     }
 
-    /* it doesn't check if vector is empty so you MUST check it calling vector_bit_isempty() */
-    pub fn pop(&mut self) -> u8 {
 
-        //assert!(self.empty() == false);
+    pub fn pop(&mut self) -> u8 {
 
         if self.empty() {
             panic!("pop on empty vector_bit is not allowed");
         }
 
+        return unsafe { self.pop_unsafe() };
+    }
+
+    /* it doesn't check if vector is empty so you MUST check it calling self.empty() */
+    pub unsafe fn pop_unsafe(&mut self) -> u8 {
+
+        assert!(self.empty() == false);
+
         self.bit_idx -= 1;
-        let ret: u8 = self.access_fast(self.bit_idx);
+        let ret: u8 = unsafe { self.access_unsafe(self.bit_idx) };
 
 
         /* doubling-halving: growDown */
@@ -188,6 +195,9 @@ impl VectorBit {
 impl Drop for VectorBit {
 
     fn drop(&mut self) {
+        // println!("attempt to free: {:?}", self.v);
+        // println!("cap: {}", self.bit_capacity);
+        // println!("idx: {}", self.bit_idx);
         unsafe { free(self.v as *mut c_void); }
         self.v = std::ptr::null_mut();
         self.bit_capacity = 0;

@@ -1,5 +1,5 @@
-use std::ops::AddAssign;
 use crate::vector_bit::VectorBit;
+use std::ops::AddAssign;
 
 impl AddAssign for VectorBit {
     fn add_assign(&mut self, rhs: Self) {

@@ -1,8 +1,9 @@
-use libc::{c_void, realloc, memcpy};
-use crate::bitutils;
 use crate::vector_bit::VectorBit;
+use crate::bitutils;
 use crate::bitutils::take_few_bits;
 use crate::bitutils::bytes_required;
+
+use libc::{c_void, realloc, memcpy};
 
 #[allow(dead_code)]
 impl VectorBit {
@@ -60,6 +61,7 @@ impl VectorBit {
     // these function are useful when you have to deal with memory to make copy with memcpy etc.
     #[inline]
     pub(crate) fn back_byte(&self) -> *mut u8 {
+        // with len() == 0 may lead unitialized data but the capacity is always at least 8 bit if the object is in a valid state so is not a buffer-overread
         assert!(self.len() > 0);
         return unsafe { self.v.add(self.last_element_byte_idx()) };
     }
@@ -99,7 +101,10 @@ impl VectorBit {
             let old_sz_bytes = self.effective_byte_size();
             self.expand_of(bit_length);
 
-            assert!(src != self.v);  // non dovrebbe mai succedere, eventualmente se &o == this usare memmove()
+            //assert!(src != self.v);  // non dovrebbe mai succedere, eventualmente se &o == this usare memmove()
+            if src == self.v {
+                panic!("attempt to cpy overlapping memory with memcpy");
+            }
 
             let dst: *const u8 = self.v.add(old_sz_bytes);
 

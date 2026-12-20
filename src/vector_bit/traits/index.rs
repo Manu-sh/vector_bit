@@ -1,5 +1,5 @@
-use std::ops::Index;
 use crate::vector_bit::VectorBit;
+use std::ops::Index;
 
 impl Index<usize> for VectorBit {
 

@@ -1,6 +1,5 @@
-use std::cmp::PartialEq;
-
 use crate::vector_bit::VectorBit;
+use std::cmp::PartialEq;
 
 impl PartialEq for VectorBit {
     fn eq(&self, other: &Self) -> bool {
