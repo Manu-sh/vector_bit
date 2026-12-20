@@ -6,8 +6,6 @@ use libc::{c_void, malloc, realloc, free, memcpy, memcmp};
 mod test;
 mod traits;
 
-const VECTOR_BIT_DEFAULT_BIT_CAPACITY: usize = 8;
-
 #[derive(Default)]
 pub struct VectorBit {
     pub(crate) bit_capacity: usize,
@@ -17,15 +15,18 @@ pub struct VectorBit {
 
 impl VectorBit {
 
+    const VECTOR_BIT_DEFAULT_BIT_CAPACITY: usize = 8;
+
+
     pub fn new() -> Self {
         let mut this = Self::default();
 
-        this.v = unsafe { malloc(bytes_required(VECTOR_BIT_DEFAULT_BIT_CAPACITY)) as *mut u8 };
+        this.v = unsafe { malloc(bytes_required(<Self>::VECTOR_BIT_DEFAULT_BIT_CAPACITY)) as *mut u8 };
         if this.v.is_null() {
             panic!("out of memory");
         }
 
-        this.bit_capacity = VECTOR_BIT_DEFAULT_BIT_CAPACITY.into();
+        this.bit_capacity = <Self>::VECTOR_BIT_DEFAULT_BIT_CAPACITY.into();
         //println!("new().v -> {:?}", this.v);
         return this
     }
