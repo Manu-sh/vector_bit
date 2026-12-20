@@ -73,6 +73,7 @@ impl VectorBit {
         return if self.has_padding_bits() { take_few_bits(back_byte_with_padding_bits, 8-self.padding_bits()) } else { back_byte_with_padding_bits }; // x&7 -> bit_length()%8
     }
 
+    #[inline(always)]
     pub(crate) fn expand_of(&mut self, nbits: usize) {
 
         // self->bit_idx <= self->bit_capacity-1
@@ -80,6 +81,7 @@ impl VectorBit {
         self.growth(new_sz_bits);
     }
 
+    #[inline(always)]
     pub(crate) fn cat(&mut self, src: &Self) -> &mut Self {
         self.push_all(src.v, src.len());
         return self;
@@ -157,6 +159,7 @@ impl VectorBit {
         self.bit_capacity = byte_capacity * 8;
     }
 
+    #[inline]
     pub(crate) fn to_s(&self) -> String {
 
         let blen = self.len();

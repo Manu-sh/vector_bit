@@ -9,6 +9,7 @@ impl<'a> Iterator for VectorBitIterator<'a> {
 
     type Item = u8;
 
+    #[inline(always)]
     fn next(&mut self) -> Option<u8> {
         if self.pos >= self.owner.len() { return None; }
         let v = unsafe { self.owner.access_unsafe(self.pos) };
@@ -16,6 +17,7 @@ impl<'a> Iterator for VectorBitIterator<'a> {
         Some(v)
     }
 
+    #[inline(always)]
     fn size_hint(&self) -> (usize, Option<usize>) {
         let rem = self.owner.len() - self.pos;
         (rem, Some(rem))
@@ -25,8 +27,8 @@ impl<'a> Iterator for VectorBitIterator<'a> {
 
 impl VectorBit {
 
+    #[inline(always)]
     pub fn iter(&self) -> VectorBitIterator<'_> {
         return VectorBitIterator { owner: self, pos: 0 }
     }
-
 }

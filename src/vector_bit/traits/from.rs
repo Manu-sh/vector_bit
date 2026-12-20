@@ -1,6 +1,8 @@
 use crate::vector_bit::VectorBit;
 
 impl From<&str> for VectorBit {
+
+    #[inline]
     fn from(s: &str) -> Self {
         let mut this = Self::new();
         this.resize(s.len()); // this is the len in bytes.. so may be bigger if s contains utf8 that are evaluated as truly value
@@ -15,6 +17,8 @@ impl From<&str> for VectorBit {
 
 
 impl From<&String> for VectorBit {
+
+    #[inline(always)]
     fn from(s: &String) -> Self {
         return Self::from(&s[..]);
     }
