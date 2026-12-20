@@ -220,9 +220,9 @@ impl Drop for VectorBit {
         // println!("cap: {}", self.bit_capacity);
         // println!("idx: {}", self.bit_idx);
         unsafe { free(self.v as *mut c_void); }
-        self.v = std::ptr::null_mut();
-        self.bit_capacity = 0;
-        self.bit_idx = 0;
+        // self.v = std::ptr::null_mut();
+        // self.bit_capacity = 0;
+        // self.bit_idx = 0;
     }
 
 }
