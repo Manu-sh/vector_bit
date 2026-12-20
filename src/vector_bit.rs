@@ -55,6 +55,18 @@ impl VectorBit {
         self.bit_idx = if self.bit_idx >= bit_len { bit_len } else { self.bit_idx };
     }
 
+    #[inline]
+    pub fn shrink_to_fit(&mut self) {
+
+        let new_byte_capacity = bytes_required(self.bit_idx+1);
+        let nv: *mut u8 = unsafe { realloc(self.v as *mut c_void, new_byte_capacity) as *mut u8 };
+
+        if nv.is_null() {
+            return; // do nothing
+        }
+
+        self.bit_capacity = new_byte_capacity * 8;
+    }
 
     #[inline(always)]
     pub fn data(&self) -> &mut [u8] {
@@ -74,6 +86,7 @@ impl VectorBit {
     }
 
 
+    #[inline(always)]
     pub fn assign(&mut self, bit_index: usize, value: u8) {
 
         if bit_index >= self.len() {
@@ -83,6 +96,7 @@ impl VectorBit {
         unsafe { bitutils::assign_bit(self.v, bit_index, value) }
     }
 
+    #[inline(always)]
     pub fn access(&self, bit_index: usize) -> u8 {
 
         if bit_index >= self.len() {
@@ -118,7 +132,7 @@ impl VectorBit {
         self.bit_idx += 1;
     }
 
-
+    #[inline(always)]
     pub fn pop(&mut self) -> u8 {
 
         if self.empty() {
@@ -129,6 +143,7 @@ impl VectorBit {
     }
 
     /* it doesn't check if vector is empty so you MUST check it calling self.empty() */
+    #[inline]
     pub unsafe fn pop_unsafe(&mut self) -> u8 {
 
         debug_assert!(self.empty() == false);
