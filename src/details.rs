@@ -139,6 +139,7 @@ impl VectorBit {
     }}
 
     // enlarge the vector capacity if needed
+    #[inline]
     pub(crate) fn growth(&mut self, bit_len: usize) {
 
         if self.bit_capacity-1 > bit_len {

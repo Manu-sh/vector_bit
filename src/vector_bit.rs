@@ -104,7 +104,7 @@ impl VectorBit {
         return self.access(self.last_bit_idx());
     }
 
-
+    #[inline]
     pub fn push(&mut self, value: u8) {
 
         assert!(self.bit_idx <= self.bit_capacity - 1);
