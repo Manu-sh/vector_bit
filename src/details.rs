@@ -88,10 +88,10 @@ impl VectorBit {
     }
 
     // src must not be self->src
-    pub(crate) fn push_all(&mut self, src: *const u8, bit_length: usize) -> bool { unsafe {
+    pub(crate) fn push_all(&mut self, src: *const u8, bit_length: usize) { unsafe {
 
         if bit_length == 0 {
-            return true;
+            return;
         }
 
         // we are lucky 'cause we can block-copy
@@ -126,17 +126,15 @@ impl VectorBit {
             self.bit_idx += bit_length; // due the +1 bit i can do this
 
             debug_assert!(self.bit_idx <= self.bit_capacity-1);
-            return true;
+            return;
         }
 
         let mut i: usize = 0;
         while i < bit_length {
             let bit_value = bitutils::access_bit(src, i) as u8;
-            self.push(bit_value); // TODO: se fallisce ci faccio poco
+            self.push(bit_value);
             i += 1;
         }
-
-        return true;
 
     }}
 

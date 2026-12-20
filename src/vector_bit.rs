@@ -160,7 +160,7 @@ impl VectorBit {
             let nv: *mut u8 = unsafe { realloc(self.v as *mut c_void, byte_capacity) as *mut u8 };
 
             if nv.is_null() {
-                return ret;/* do nothing */
+                return ret; // do nothing
             }
 
             self.v = nv;
@@ -216,14 +216,9 @@ impl VectorBit {
 
 impl Drop for VectorBit {
 
+    #[inline]
     fn drop(&mut self) {
-        // println!("attempt to free: {:?}", self.v);
-        // println!("cap: {}", self.bit_capacity);
-        // println!("idx: {}", self.bit_idx);
         unsafe { free(self.v as *mut c_void); }
-        // self.v = std::ptr::null_mut();
-        // self.bit_capacity = 0;
-        // self.bit_idx = 0;
     }
 
 }
