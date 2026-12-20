@@ -163,7 +163,7 @@ impl VectorBit {
         let mut buf: Vec<u8> = Vec::with_capacity(self.len());
         let mut i: usize = 0;
         while i < blen {
-            buf.push(b'0' + self.access(i) as u8);
+            buf.push(b'0' + unsafe { self.access_unsafe(i) as u8 });
             i += 1;
         }
 
