@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["access_bit","assign_bit","bytes_required","take_few_bits"]};

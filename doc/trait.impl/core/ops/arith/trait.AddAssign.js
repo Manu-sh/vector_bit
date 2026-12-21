@@ -1,0 +1,9 @@
+(function() {
+    const implementors = Object.fromEntries([["vector_bit",[["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/ops/arith/trait.AddAssign.html\" title=\"trait core::ops::arith::AddAssign\">AddAssign</a> for <a class=\"struct\" href=\"vector_bit/vector_bit/struct.VectorBit.html\" title=\"struct vector_bit::vector_bit::VectorBit\">VectorBit</a>",0],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/ops/arith/trait.AddAssign.html\" title=\"trait core::ops::arith::AddAssign\">AddAssign</a>&lt;&amp;<a class=\"struct\" href=\"vector_bit/vector_bit/struct.VectorBit.html\" title=\"struct vector_bit::vector_bit::VectorBit\">VectorBit</a>&gt; for <a class=\"struct\" href=\"vector_bit/vector_bit/struct.VectorBit.html\" title=\"struct vector_bit::vector_bit::VectorBit\">VectorBit</a>",0],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/ops/arith/trait.AddAssign.html\" title=\"trait core::ops::arith::AddAssign\">AddAssign</a>&lt;&amp;mut <a class=\"struct\" href=\"vector_bit/vector_bit/struct.VectorBit.html\" title=\"struct vector_bit::vector_bit::VectorBit\">VectorBit</a>&gt; for <a class=\"struct\" href=\"vector_bit/vector_bit/struct.VectorBit.html\" title=\"struct vector_bit::vector_bit::VectorBit\">VectorBit</a>",0],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/ops/arith/trait.AddAssign.html\" title=\"trait core::ops::arith::AddAssign\">AddAssign</a>&lt;<a class=\"primitive\" href=\"https://doc.rust-lang.org/1.100.1/std/primitive.u8.html\">u8</a>&gt; for <a class=\"struct\" href=\"vector_bit/vector_bit/struct.VectorBit.html\" title=\"struct vector_bit::vector_bit::VectorBit\">VectorBit</a>",0]]]]);
+    if (window.register_implementors) {
+        window.register_implementors(implementors);
+    } else {
+        window.pending_implementors = implementors;
+    }
+})()
+//{"start":59,"fragment_lengths":[1658]}
