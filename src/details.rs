@@ -3,7 +3,8 @@ use crate::bitutils;
 use crate::bitutils::take_few_bits;
 use crate::bitutils::bytes_required;
 
-use libc::{c_void, realloc, memcpy};
+use libc::{c_void, realloc, memcpy, memcmp};
+
 
 #[allow(dead_code)]
 impl VectorBit {
@@ -172,4 +173,44 @@ impl VectorBit {
         return String::from_utf8(buf).expect("ASCII è UTF-8 valido");
     }
 
+
+    pub(crate) fn equal(&self, other: &Self) -> bool {
+
+        // same length
+        if self.len() != other.len() {
+            return false;
+        }
+
+        // same back-byte
+        if self.back_byte_without_padding() != other.back_byte_without_padding() {
+            return self.len() != 0; // there could be 2 elements both of size 0 uninitialized
+        }
+
+        // this value can be zero and memcpy doesn't like it, at this point we already checked that back_byte() is the same for both
+        if self.effective_byte_size() <= 1 {
+            return true;
+        }
+
+        // we can safely use memcpy since both vector have the same length and this is a number >= 2
+        return unsafe { memcmp(self.v as *const c_void, other.v as *const c_void, self.effective_byte_size() - 1) == 0 }; // -1 to skip the back_byte already evaluated and that could contain padding bits (garbage)
+    }
+
+    // deep copy
+    pub(crate) fn dup(&self) -> Self {
+
+        let mut clone = VectorBit::new();
+        clone.resize(self.bit_capacity);
+
+        clone.bit_idx = self.bit_idx;
+
+        unsafe {
+            memcpy(
+                clone.v as *mut c_void,
+                self.v as *const c_void,
+                self.effective_byte_size()
+            );
+        }
+
+        return clone;
+    }
 }

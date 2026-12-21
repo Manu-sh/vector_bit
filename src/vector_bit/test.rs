@@ -262,20 +262,22 @@ fn vector_bit_make_from_cstr_test() {
 
 #[test]
 fn vector_bit_concat_test() {
+
     let mut a = VectorBit::new();
     let mut b = VectorBit::new();
 
     // test empty concat
     assert!(a.empty());
     assert!(b.empty());
-    a.push_all(b.data().as_ptr(), b.len());
+    unsafe { a.push_all(b.data().as_ptr(), b.len()); }
     assert!(a.empty());
 
     // test concat empty + 65 bit
     for _ in 1..=65 {
         b.push(1);
     }
-    a.push_all(b.data().as_ptr(), b.len());
+
+    unsafe { a.push_all(b.data().as_ptr(), b.len()); }
     assert_eq!(b.len(), 65);
     assert_eq!(a.len(), b.len());
 
@@ -287,7 +289,7 @@ fn vector_bit_concat_test() {
     assert!(a.has_padding_bits());
 
     // 130 bit
-    a.push_all(b.data().as_ptr(), b.len());
+    unsafe { a.push_all(b.data().as_ptr(), b.len()); }
     assert_eq!(a.len(), 130);
     assert!(a.has_padding_bits());
 
@@ -332,11 +334,11 @@ fn vector_bit_concat_test() {
     assert_eq!(b.access(22), 0);
     assert_eq!(b.access(23), 1);
 
-    a.push_all(b.data().as_ptr(), b.len());
+    unsafe { a.push_all(b.data().as_ptr(), b.len()); }
     assert!(a.equal(&b));
 
     // AGAIN
-    a.push_all(b.data().as_ptr(), b.len());
+    unsafe { a.push_all(b.data().as_ptr(), b.len()); }
 
     let bits_bits = "010010101000101010100001010010101000101010100001";
     assert_eq!(bits_bits.len(), a.len());
