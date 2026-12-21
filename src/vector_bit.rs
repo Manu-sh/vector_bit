@@ -43,7 +43,7 @@ impl VectorBit {
     /// # Arguments
     ///
     /// * `capacity` - capacity in bit if capacity is less than [`Self::VECTOR_BIT_DEFAULT_BIT_CAPACITY`] the user request will be silently ignored and
-    /// the value of byte_required([`Self::VECTOR_BIT_DEFAULT_BIT_CAPACITY`]) is used instead
+    /// the value of [`Self::VECTOR_BIT_DEFAULT_BIT_CAPACITY`] is used instead
     ///
     pub fn with_capacity(capacity: usize) -> Self {
         let mut this = Self::new();
