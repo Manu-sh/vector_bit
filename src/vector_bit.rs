@@ -124,13 +124,19 @@ impl VectorBit {
     ///
     #[inline(always)]
     pub unsafe fn data(&self) -> &mut [u8] {
-        return unsafe { std::slice::from_raw_parts_mut(self.v, self.len()) };
+        return unsafe { std::slice::from_raw_parts_mut(self.v, self.byte_capacity()) };
     }
 
-    /// change a bit into VectorBit
+    /// update a bit into VectorBit
+    /// this is the fastest method to update a single bit into a VectorBit
     ///
     /// # Safety
-    /// if called with `bit_index` `>=` `capacity()` then is UB
+    /// if called with `bit_index` `>=` `capacity()` then is UB.
+    ///
+    /// note: `vbit.assign_unsafe(vbit.capacity() - 1, 1)` is a legit use case,
+    /// but you probably want to use `vbit.assign_unsafe(vbit.len() - 1, 1)`,
+    /// because this function gives you access to the internal buffer of VectorBit
+    /// and doesn't update `len()` or any other internal state in any way.
     ///
     /// # Examples
     /// ```ignore
@@ -161,10 +167,13 @@ impl VectorBit {
         unsafe { bitutils::assign_bit(self.v, bit_index, value) }
     }
 
-    /// access a bit into VectorBit
+    /// access a bit into VectorBit this is the fastest method to access a bit of VectorBit
     ///
     /// # Safety
-    /// if called with `bit_index` `>=` `capacity()` then is UB, see [`Self::assign_unsafe()`] for more details
+    /// if called with `bit_index` `>=` `capacity()` then is UB,
+    /// you probably want to use this with `bit_index <= self.len() - 1`
+    /// see [`Self::assign_unsafe()`] for more details
+    ///
     #[inline(always)]
     pub unsafe fn access_unsafe(&self, bit_index: usize) -> u8 {
         debug_assert!(bit_index < self.capacity());

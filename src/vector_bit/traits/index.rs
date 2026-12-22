@@ -5,6 +5,12 @@ impl Index<usize> for VectorBit {
 
     type Output = u8;
 
+    /// return the value of v\[bit_index\]
+    /// this function is a syntax sugar for [`VectorBit::access()`]
+    ///
+    /// # Panics
+    ///
+    /// see [`VectorBit::access()`]
     #[inline(always)]
     fn index(&self, bit_index: usize) -> &Self::Output {
         const ZERO: u8 = 0;

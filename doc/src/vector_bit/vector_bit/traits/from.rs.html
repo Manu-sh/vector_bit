@@ -2,25 +2,32 @@
 <a href=#2 id=2 data-nosnippet>2</a>
 <a href=#3 id=3 data-nosnippet>3</a><span class="kw">impl </span>From&lt;<span class="kw-2">&amp;</span>str&gt; <span class="kw">for </span>VectorBit {
 <a href=#4 id=4 data-nosnippet>4</a>
-<a href=#5 id=5 data-nosnippet>5</a>    <span class="attr">#[inline]
-<a href=#6 id=6 data-nosnippet>6</a>    </span><span class="kw">fn </span>from(s: <span class="kw-2">&amp;</span>str) -&gt; <span class="self">Self </span>{
-<a href=#7 id=7 data-nosnippet>7</a>        <span class="kw">let </span><span class="kw-2">mut </span>this = <span class="self">Self</span>::new();
-<a href=#8 id=8 data-nosnippet>8</a>        this.resize(s.len()); <span class="comment">// this is the len in bytes.. so may be bigger if s contains utf8 that are evaluated as truly value
-<a href=#9 id=9 data-nosnippet>9</a>
-<a href=#10 id=10 data-nosnippet>10</a>        </span><span class="kw">for </span>ch <span class="kw">in </span>s.chars() {
-<a href=#11 id=11 data-nosnippet>11</a>            this.push((ch <span class="kw">as </span>u32 - <span class="string">'0' </span><span class="kw">as </span>u32) <span class="kw">as </span>u8);
-<a href=#12 id=12 data-nosnippet>12</a>        }
-<a href=#13 id=13 data-nosnippet>13</a>
-<a href=#14 id=14 data-nosnippet>14</a>        <span class="kw">return </span>this
-<a href=#15 id=15 data-nosnippet>15</a>    }
-<a href=#16 id=16 data-nosnippet>16</a>}
-<a href=#17 id=17 data-nosnippet>17</a>
-<a href=#18 id=18 data-nosnippet>18</a>
-<a href=#19 id=19 data-nosnippet>19</a><span class="kw">impl </span>From&lt;<span class="kw-2">&amp;</span>String&gt; <span class="kw">for </span>VectorBit {
+<a href=#5 id=5 data-nosnippet>5</a>    <span class="doccomment">/// convert a &amp;str into a VectorBit,
+<a href=#6 id=6 data-nosnippet>6</a>    /// every byte into &amp;str is evaluated as trutly when != '0' and falsy when '0'
+<a href=#7 id=7 data-nosnippet>7</a>    ///
+<a href=#8 id=8 data-nosnippet>8</a>    /// `from("abc011") -&gt; 111011`
+<a href=#9 id=9 data-nosnippet>9</a>    ///
+<a href=#10 id=10 data-nosnippet>10</a>    /// # Panics
+<a href=#11 id=11 data-nosnippet>11</a>    /// when OOM, for details see: [`VectorBit::new()`] [`VectorBit::resize()`] [`VectorBit::push()`] and [`str::bytes()`]
+<a href=#12 id=12 data-nosnippet>12</a>    </span><span class="attr">#[inline]
+<a href=#13 id=13 data-nosnippet>13</a>    </span><span class="kw">fn </span>from(s: <span class="kw-2">&amp;</span>str) -&gt; <span class="self">Self </span>{
+<a href=#14 id=14 data-nosnippet>14</a>        <span class="kw">let </span><span class="kw-2">mut </span>this = <span class="self">Self</span>::new();
+<a href=#15 id=15 data-nosnippet>15</a>        this.resize(s.len()); <span class="comment">// this is the len in bytes.. so may be bigger if s contains utf8 that are evaluated as truly value
+<a href=#16 id=16 data-nosnippet>16</a>
+<a href=#17 id=17 data-nosnippet>17</a>        </span><span class="kw">for </span>ch <span class="kw">in </span>s.bytes() {
+<a href=#18 id=18 data-nosnippet>18</a>            this.push((ch <span class="kw">as </span>u32 - <span class="string">'0' </span><span class="kw">as </span>u32) <span class="kw">as </span>u8);
+<a href=#19 id=19 data-nosnippet>19</a>        }
 <a href=#20 id=20 data-nosnippet>20</a>
-<a href=#21 id=21 data-nosnippet>21</a>    <span class="attr">#[inline(always)]
-<a href=#22 id=22 data-nosnippet>22</a>    </span><span class="kw">fn </span>from(s: <span class="kw-2">&amp;</span>String) -&gt; <span class="self">Self </span>{
-<a href=#23 id=23 data-nosnippet>23</a>        <span class="kw">return </span><span class="self">Self</span>::from(<span class="kw-2">&amp;</span>s[..]);
-<a href=#24 id=24 data-nosnippet>24</a>    }
-<a href=#25 id=25 data-nosnippet>25</a>}
+<a href=#21 id=21 data-nosnippet>21</a>        <span class="kw">return </span>this
+<a href=#22 id=22 data-nosnippet>22</a>    }
+<a href=#23 id=23 data-nosnippet>23</a>}
+<a href=#24 id=24 data-nosnippet>24</a>
+<a href=#25 id=25 data-nosnippet>25</a>
+<a href=#26 id=26 data-nosnippet>26</a><span class="kw">impl </span>From&lt;<span class="kw-2">&amp;</span>String&gt; <span class="kw">for </span>VectorBit {
+<a href=#27 id=27 data-nosnippet>27</a>
+<a href=#28 id=28 data-nosnippet>28</a>    <span class="attr">#[inline(always)]
+<a href=#29 id=29 data-nosnippet>29</a>    </span><span class="kw">fn </span>from(s: <span class="kw-2">&amp;</span>String) -&gt; <span class="self">Self </span>{
+<a href=#30 id=30 data-nosnippet>30</a>        <span class="kw">return </span><span class="self">Self</span>::from(<span class="kw-2">&amp;</span>s[..]);
+<a href=#31 id=31 data-nosnippet>31</a>    }
+<a href=#32 id=32 data-nosnippet>32</a>}
 </code></pre></div></section></main></body></html>
