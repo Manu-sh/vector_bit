@@ -11,15 +11,17 @@ impl From<&str> for VectorBit {
     /// when OOM, for details see: [`VectorBit::new()`] [`VectorBit::resize()`] [`VectorBit::push()`] and [`str::bytes()`]
     #[inline]
     fn from(s: &str) -> Self {
+
         let mut this = Self::new();
         this.resize(s.len()); // this is the len in bytes.. so may be bigger if s contains utf8 that are evaluated as truly value
 
         for ch in s.bytes() {
-            this.push((ch as u32 - '0' as u32) as u8);
+            this.push(ch - b'0');
         }
 
         return this
     }
+
 }
 
 

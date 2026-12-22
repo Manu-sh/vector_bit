@@ -3,6 +3,7 @@ use crate::bitutils;
 use crate::bitutils::take_few_bits;
 use crate::bitutils::bytes_required;
 
+use libc::malloc;
 use libc::{c_void, realloc, memcpy, memcmp};
 
 
@@ -162,15 +163,14 @@ impl VectorBit {
     pub(crate) fn to_s(&self) -> String {
 
         let blen = self.len();
-
-        let mut buf: Vec<u8> = Vec::with_capacity(self.len());
+        let mut buf: Vec<u8> = Vec::with_capacity(blen);
         let mut i: usize = 0;
         while i < blen {
             buf.push(b'0' + unsafe { self.access_unsafe(i) as u8 });
             i += 1;
         }
 
-        return String::from_utf8(buf).expect("ASCII è UTF-8 valido");
+        return unsafe { String::from_utf8_unchecked(buf) };
     }
 
 
