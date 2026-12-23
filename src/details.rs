@@ -3,7 +3,6 @@ use crate::bitutils;
 use crate::bitutils::take_few_bits;
 use crate::bitutils::bytes_required;
 
-use libc::malloc;
 use libc::{c_void, realloc, memcpy, memcmp};
 
 
