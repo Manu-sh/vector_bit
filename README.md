@@ -1,6 +1,6 @@
 # vector_bit
 
-[blazing fast vector_bit](https://manu-sh.github.io/vector_bit_benchmark/) implemented in rust [based on](https://github.com/Manu-sh/data_structures/blob/master/include/vector_bit/vector_bit.h)
+[blazing fast vector_bit](https://manu-sh.github.io/vector_bit_benchmark/) implemented in rust base on [my previous C implementation](https://github.com/Manu-sh/data_structures/blob/master/include/vector_bit/vector_bit.h)
 
 [documentation](https://manu-sh.github.io/vector_bit/doc/vector_bit/vector_bit/struct.VectorBit.html)
 
