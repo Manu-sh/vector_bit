@@ -256,7 +256,7 @@ impl VectorBit {
 
     /// pop() a bit, realloc() may occur
     ///
-    /// #Panics
+    /// # Panics
     /// if called on empty() VectorBit
     ///
     #[inline(always)]
@@ -272,7 +272,7 @@ impl VectorBit {
     /* it doesn't check if vector is empty so you MUST check it calling self.empty() */
     /// pop() a bit, realloc() may occur
     ///
-    /// #Safety
+    /// # Safety
     /// you must be sure the VectorBit is not empty() before calling this function
     ///
     #[inline]
